@@ -1,0 +1,35 @@
+<?php
+/** @var \HEX\CoreWebVitals\Block\Adminhtml\Dashboard\Vitals $block */
+$metrics = $block->getMetrics();
+?>
+<div class="hex-vitals-grid">
+    <h3><?= $block->escapeHtml(__('Últimas 100 métricas coletadas')) ?></h3>
+    <div class="admin__data-grid-wrap">
+        <table class="data-grid">
+            <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Data/Hora')) ?></th>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Métrica')) ?></th>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Valor')) ?></th>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Avaliação')) ?></th>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Página')) ?></th>
+                    <th class="data-grid-th"><?= $block->escapeHtml(__('Sessão')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+<?php foreach ($metrics as $metric): ?>
+    <tr>
+        <td><?= $block->escapeHtml($metric['created_at']) ?></td>
+        <td><?= $block->escapeHtml($metric['metric_name']) ?></td>
+        <td><?= $block->escapeHtml(round($metric['metric_value'], 3)) ?></td>
+        <td class="<?= $block->escapeHtmlAttr($block->getRatingClass($metric['metric_rating'] ?? '')) ?>">
+            <?= $block->escapeHtml($metric['metric_rating'] ?: '—') ?>
+        </td>
+        <td><?= $block->escapeHtml(substr($metric['page_url'] ?? '', 0, 80)) ?>…</td>
+        <td><?= $block->escapeHtml(substr($metric['session_id'] ?? '', 0, 20)) ?>…</td>
+    </tr>
+<?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>

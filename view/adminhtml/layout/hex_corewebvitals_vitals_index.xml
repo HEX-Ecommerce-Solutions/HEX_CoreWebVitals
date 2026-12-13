@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="HEX_CoreWebVitals::css/vitals.css"/>
+        <!--<script src="HEX_CoreWebVitals::js/chart.js"/>-->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <!--<block class="HEX\CoreWebVitals\Block\Adminhtml\Dashboard\Chart" name="hex.vitals.chart" template="HEX_CoreWebVitals::chart.phtml"/>-->
+            <block class="HEX\CoreWebVitals\Block\Adminhtml\Dashboard\Vitals" name="hex.vitals.grid" template="HEX_CoreWebVitals::grid.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

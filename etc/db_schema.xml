@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hex_core_web_vitals" resource="default" engine="innodb">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true"/>
+        <column xsi:type="int" name="store_id" unsigned="true" nullable="true"/>
+        <column xsi:type="varchar" name="metric_name" nullable="false" length="50"/>
+        <column xsi:type="float" name="metric_value" nullable="false"/>
+        <column xsi:type="varchar" name="metric_rating" nullable="true" length="20"/>
+        <column xsi:type="varchar" name="page_url" nullable="false" length="500"/>
+        <column xsi:type="varchar" name="page_url_hash" nullable="false" length="64" comment="SHA-256 hash of page_url for efficient indexing"/>
+        <column xsi:type="varchar" name="session_id" nullable="false" length="255"/>
+        <column xsi:type="varchar" name="user_agent" nullable="true" length="255"/>
+        <column xsi:type="timestamp" name="created_at" on_update="false" nullable="false" default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="HEX_VITALS_STORE_ID_STORE_STORE_ID"
+                    table="hex_core_web_vitals" column="store_id"
+                    referenceTable="store" referenceColumn="store_id"
+                    onDelete="SET NULL"/>
+        <index referenceId="HEX_VITALS_SESSION_IDX" indexType="btree">
+            <column name="session_id"/>
+        </index>
+        <index referenceId="HEX_VITALS_METRIC_IDX" indexType="btree">
+            <column name="metric_name"/>
+        </index>
+        <index referenceId="HEX_VITALS_METRIC_DATE_IDX" indexType="btree">
+            <column name="metric_name"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="HEX_VITALS_STORE_METRIC_DATE_IDX" indexType="btree">
+            <column name="store_id"/>
+            <column name="metric_name"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="HEX_VITALS_URL_HASH_IDX" indexType="btree">
+            <column name="page_url_hash"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+</schema>

@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="hex" translate="label" sortOrder="10">
+            <label>HEX Ecommerce Solutions</label>
+        </tab>
+        <section id="hex_corewebvitals" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Core Web Vitals</label>
+            <tab>hex</tab>
+            <resource>HEX_CoreWebVitals::config</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Configurações Gerais</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Habilitar coleta</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="environment" translate="label" type="select" sortOrder="15" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Ambiente permitido</label>
+                    <source_model>HEX\CoreWebVitals\Model\Config\Source\Environment</source_model>
+                    <comment>Escolha em quais ambientes a coleta deve funcionar. "Produção" só é recomendado se você tiver configurado filas e estiver ciente do impacto.</comment>
+                </field>
+                <field id="debug" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Modo debug (console.log)</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Exibe as métricas no console do navegador.</comment>
+                </field>
+            </group>
+            <group id="storage" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Armazenamento</label>
+                <field id="cleanup_days" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Dias para manter os dados</label>
+                    <validate>required-entry validate-digits validate-zero-or-greater</validate>
+                    <comment>Registros mais antigos que esse número de dias serão removidos automaticamente pelo cron. Use 0 (zero) para manter os dados infinitamente.</comment>
+                </field>
+            </group>
+            <group id="queue" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Filas (Message Queue)</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Usar filas para processamento</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Recomendado para produção. Requer configuração de consumers.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

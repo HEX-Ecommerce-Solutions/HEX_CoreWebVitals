@@ -1,0 +1,54 @@
+<?php
+/** @var \HEX\CoreWebVitals\Block\Adminhtml\Dashboard\Chart $block */
+$chartData = $block->getChartData();
+$labelsJson = json_encode($chartData['labels']);
+$datasetsJson = json_encode($chartData['datasets']);
+?>
+<div class="hex-chart-container">
+    <h2><?= $block->escapeHtml(__('Core Web Vitals - LCP por Página (últimos 7 dias)')) ?></h2>
+    <canvas id="lcpChart" width="400" height="200"></canvas>
+</div>
+
+<script type="text/javascript">
+    require(['jquery', 'HEX_CoreWebVitals/js/chart'], function ($, Chart) {
+        $(document).ready(function () {
+            const ctx = document.getElementById('lcpChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: <?= /* @noEscape */ $labelsJson ?>,
+                    datasets: <?= /* @noEscape */ $datasetsJson ?>
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Tempo (ms)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y + ' ms';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,4 @@
+.metric-good { color: #28a745; font-weight: bold; }
+.metric-average { color: #ffc107; font-weight: bold; }
+.metric-poor { color: #dc3545; font-weight: bold; }
+.hex-vitals-chart, .hex-vitals-grid { margin: 20px; padding: 20px; background: #f8f9fa; border-radius: 8px; }

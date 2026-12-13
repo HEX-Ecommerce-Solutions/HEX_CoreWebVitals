@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    
+    <!-- Logger personalizado para o módulo -->
+    <virtualType name="HEX\CoreWebVitals\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/hex_core_web_vitals.log</argument>
+        </arguments>
+    </virtualType>
+    
+    <virtualType name="HEX\CoreWebVitals\Logger\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">HEX\CoreWebVitals\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    
+    <!-- Injetar logger personalizado nos componentes -->
+    <type name="HEX\CoreWebVitals\Controller\Vitals\Collect">
+        <arguments>
+            <argument name="logger" xsi:type="object">HEX\CoreWebVitals\Logger\Logger</argument>
+        </arguments>
+    </type>
+    
+    <type name="HEX\CoreWebVitals\Cron\Cleanup">
+        <arguments>
+            <argument name="logger" xsi:type="object">HEX\CoreWebVitals\Logger\Logger</argument>
+        </arguments>
+    </type>
+    
+    <type name="HEX\CoreWebVitals\Model\Consumer\MetricConsumer">
+        <arguments>
+            <argument name="logger" xsi:type="object">HEX\CoreWebVitals\Logger\Logger</argument>
+        </arguments>
+    </type>
+
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="hex_vitals_pages_listing_data_source" xsi:type="string">HEX\CoreWebVitals\Model\ResourceModel\Vitals\Grid\Collection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <virtualType name="HEX\CoreWebVitals\Model\ResourceModel\Vitals\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">hex_core_web_vitals</argument>
+            <argument name="resourceModel" xsi:type="string">HEX\CoreWebVitals\Model\ResourceModel\Vitals</argument>
+        </arguments>
+    </virtualType>
+    
+</config>

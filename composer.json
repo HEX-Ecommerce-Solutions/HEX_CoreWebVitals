@@ -1,0 +1,41 @@
+{
+    "name": "hex-ecommerce/module-core-web-vitals",
+    "description": "Coleta e exibe Core Web Vitals do Magento 2: métricas de navegador de visitantes reais, com armazenamento próprio, retenção por cron, fila opcional e painel no admin.",
+    "type": "magento2-module",
+    "version": "1.1.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": ">=103.0.0",
+        "magento/module-backend": ">=102.0.0",
+        "magento/module-cron": ">=100.2.0",
+        "magento/module-store": ">=101.1.0",
+        "magento/module-config": ">=101.2.0",
+        "magento/module-customer": ">=103.0.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "HEX\\CoreWebVitals\\": ""
+        }
+    },
+    "keywords": [
+        "magento2",
+        "magento",
+        "core-web-vitals",
+        "performance",
+        "lcp",
+        "cls",
+        "inp"
+    ],
+    "homepage": "https://github.com/HEX-Ecommerce-Solutions/HEX_CoreWebVitals",
+    "support": {
+        "source": "https://github.com/HEX-Ecommerce-Solutions/HEX_CoreWebVitals",
+        "issues": "https://github.com/HEX-Ecommerce-Solutions/HEX_CoreWebVitals/issues"
+    }
+}

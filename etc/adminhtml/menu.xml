@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <!-- Menu raiz HEX Ecommerce Solutions -->
+        <add id="HEX_CoreWebVitals::hex_menu" 
+             title="HEX Ecommerce Solutions" 
+             module="HEX_CoreWebVitals" 
+             sortOrder="95" 
+             parent="Magento_Reports::report" 
+             resource="HEX_CoreWebVitals::vitals"/>
+         
+        
+        <!-- Páginas Monitoradas -->
+        <add id="HEX_CoreWebVitals::pages" 
+             title="Páginas Monitoradas" 
+             module="HEX_CoreWebVitals" 
+             sortOrder="20" 
+             parent="HEX_CoreWebVitals::hex_menu" 
+             action="hex_corewebvitals/pages/index" 
+             resource="HEX_CoreWebVitals::vitals_view"/>
+    </menu>
+</config>

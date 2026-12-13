@@ -1,0 +1,70 @@
+<?php
+/** @var \HEX\CoreWebVitals\Block\Frontend\VitalsScript $block */
+if (!$block->canCollect()) {
+    return;
+}
+?>
+<script>
+    window.hexVitalsConfig = {
+        debug: <?= $block->isDebug() ? 'true' : 'false' ?>,
+        collectorUrl: '<?= $escaper->escapeJs($escaper->escapeUrl($block->getCollectorUrl())) ?>',
+        beaconToken: '<?= $escaper->escapeJs($block->getBeaconToken()) ?>'
+    };
+</script>
+
+<script src="<?= $escaper->escapeUrl($block->getViewFileUrl('HEX_CoreWebVitals::js/web-vitals.iife.js')) ?>" async onload="initHexVitals()"></script>
+
+<script>
+function initHexVitals() {
+    (function() {
+        'use strict';
+        if (typeof webVitals === 'undefined') return;
+
+        var storageKey = 'hex_cvw_sid';
+        var sessionId = sessionStorage.getItem(storageKey);
+        if (!sessionId) {
+            sessionId = 'hxs_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+            sessionStorage.setItem(storageKey, sessionId);
+        }
+
+        function sendMetric(metric) {
+            if (navigator.webdriver) return;
+
+            var payload = JSON.stringify({
+                name: metric.name,
+                value: metric.value,
+                rating: metric.rating || 'unknown',
+                page_url: window.location.href,
+                session_id: sessionId,
+                user_agent: navigator.userAgent,
+                beacon_token: window.hexVitalsConfig.beaconToken,
+                timestamp: Date.now()
+            });
+
+            var headers = {
+                'Content-Type': 'application/json',
+                'X-Hex-Vitals-Token': window.hexVitalsConfig.beaconToken
+            };
+
+            if (navigator.sendBeacon) {
+                // sendBeacon não suporta headers customizados, usar como fallback
+                var blob = new Blob([payload], {type: 'application/json'});
+                navigator.sendBeacon(window.hexVitalsConfig.collectorUrl, blob);
+            } else {
+                fetch(window.hexVitalsConfig.collectorUrl, {
+                    method: 'POST',
+                    body: payload,
+                    keepalive: true,
+                    headers: headers
+                });
+            }
+        }
+
+        webVitals.onLCP(sendMetric);
+        webVitals.onINP(sendMetric);
+        webVitals.onCLS(sendMetric);
+        webVitals.onFCP(sendMetric);
+        webVitals.onTTFB(sendMetric);
+    })();
+}
+</script>
