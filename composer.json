@@ -2,7 +2,6 @@
     "name": "hex-ecommerce/module-core-web-vitals",
     "description": "Coleta e exibe Core Web Vitals do Magento 2: métricas de navegador de visitantes reais, com armazenamento próprio, retenção por cron, fila opcional e painel no admin.",
     "type": "magento2-module",
-    "version": "1.1.0",
     "license": [
         "OSL-3.0",
         "AFL-3.0"
